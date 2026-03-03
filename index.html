@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .calculator-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .calculator-section h2 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #764ba2;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            font-size: 1.1em;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result:empty {
+            border-color: #ddd;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Date Calculator</h1>
+
+        <!-- Section 1: Days Between Dates -->
+        <div class="calculator-section">
+            <h2>📊 Days Between Dates</h2>
+            <div class="input-group">
+                <input type="date" id="date1" value="2026-03-03">
+                <input type="date" id="date2" value="2026-12-25">
+            </div>
+            <button onclick="calculateDaysBetween()">Calculate</button>
+            <div id="result1" class="result"></div>
+        </div>
+
+        <!-- Section 2: Add Days to Date -->
+        <div class="calculator-section">
+            <h2>➕ Add Days to Date</h2>
+            <div class="input-group">
+                <input type="date" id="baseDate" value="2026-03-03">
+                <input type="number" id="daysToAdd" value="30" placeholder="Number of days">
+            </div>
+            <button onclick="addDaysToDate()">Calculate</button>
+            <div id="result2" class="result"></div>
+        </div>
+
+        <!-- Section 3: Days Until New Year -->
+        <div class="calculator-section">
+            <h2>🎆 Days Until New Year</h2>
+            <button onclick="daysUntilNewYear()" style="width: 100%;">Calculate</button>
+            <div id="result3" class="result"></div>
+        </div>
+
+        <!-- Section 4: Age Calculator -->
+        <div class="calculator-section">
+            <h2>🎂 Calculate Your Age</h2>
+            <div class="input-group">
+                <input type="date" id="birthDate" placeholder="Select your birth date">
+            </div>
+            <button onclick="calculateAge()">Calculate Age</button>
+            <div id="result4" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Calculate days between two dates
+        function calculateDaysBetween() {
+            const date1 = new Date(document.getElementById('date1').value);
+            const date2 = new Date(document.getElementById('date2').value);
+            
+            if (!date1 || !date2) {
+                document.getElementById('result1').textContent = 'Please select both dates';
+                return;
+            }
+
+            const timeDiff = Math.abs(date2 - date1);
+            const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            document.getElementById('result1').textContent = `📍 ${daysDiff} days between ${date1.toDateString()} and ${date2.toDateString()}`;
+        }
+
+        // Add days to a date
+        function addDaysToDate() {
+            const baseDate = new Date(document.getElementById('baseDate').value);
+            const daysToAdd = parseInt(document.getElementById('daysToAdd').value);
+
+            if (!baseDate || isNaN(daysToAdd)) {
+                document.getElementById('result2').textContent = 'Please enter valid date and days';
+                return;
+            }
+
+            baseDate.setDate(baseDate.getDate() + daysToAdd);
+            document.getElementById('result2').textContent = `📅 ${daysToAdd} days added: ${baseDate.toDateString()}`;
+        }
+
+        // Calculate days until next New Year
+        function daysUntilNewYear() {
+            const today = new Date();
+            const nextYear = new Date(today.getFullYear() + 1, 0, 1);
+            const timeDiff = nextYear - today;
+            const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            document.getElementById('result3').textContent = `⏳ ${daysLeft} days until next New Year (${nextYear.getFullYear()})`;
+        }
+
+        // Calculate age from birth date
+        function calculateAge() {
+            const birthDate = new Date(document.getElementById('birthDate').value);
+
+            if (!birthDate) {
+                document.getElementById('result4').textContent = 'Please select your birth date';
+                return;
+            }
+
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            const nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+            if (nextBirthday < today) {
+                nextBirthday.setFullYear(today.getFullYear() + 1);
+            }
+
+            const daysToNextBirthday = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+
+            document.getElementById('result4').textContent = `🎉 You are ${age} years old! ${daysToNextBirthday} days until your next birthday`;
+        }
+    </script>
+</body>
+</html>
